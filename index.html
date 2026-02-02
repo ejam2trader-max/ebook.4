@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#111827" />
+<title>Lectura PWA</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="icon" class="brand__icon" />
+    <div class="brand__text">
+      <div class="brand__title">Lectura PWA</div>
+      <div class="brand__sub">Biblioteca, lectura, progreso y voz</div>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="btnInstall" class="btn btn--ghost" hidden>Instalar</button>
+    <label class="btn btn--primary">
+      + Agregar libro
+      <input id="filePicker" type="file" accept=".epub,application/epub+zip,.pdf,application/pdf" hidden />
+    </label>
+  </div>
+</header>
+
+<main class="container">
+  <section id="viewLibrary" class="view">
+    <div class="panel">
+      <h2>Biblioteca</h2>
+      <p class="muted">Importa EPUB o PDF. Se guardan localmente (IndexedDB). Funciona offline después del primer uso.</p>
+      <div id="bookGrid" class="grid"></div>
+      <div id="emptyState" class="empty" hidden>
+        <div class="empty__box">
+          <div class="empty__title">Aún no hay libros</div>
+          <div class="empty__text">Pulsa “Agregar libro” y selecciona un EPUB o PDF.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="viewReader" class="view" hidden>
+    <div class="readerTop">
+      <button id="btnBack" class="btn btn--ghost">← Biblioteca</button>
+      <div class="readerMeta">
+        <div id="readerTitle" class="readerTitle">—</div>
+        <div id="readerProgress" class="readerProgress muted">—</div>
+      </div>
+      <div class="readerControls">
+        <button id="btnPrev" class="btn btn--ghost">◀</button>
+        <button id="btnNext" class="btn btn--ghost">▶</button>
+        <button id="btnTTS" class="btn btn--primary">Leer en voz</button>
+        <button id="btnStopTTS" class="btn btn--ghost" disabled>Detener</button>
+        <button id="btnDelete" class="btn btn--danger">Eliminar</button>
+      </div>
+    </div>
+
+    <div class="readerStage">
+      <div id="epubStage" class="stage" hidden>
+        <div id="epubViewer" class="viewer"></div>
+      </div>
+
+      <div id="pdfStage" class="stage" hidden>
+        <div class="pdfBar">
+          <div class="pdfNav">
+            <button id="pdfPrev" class="btn btn--ghost">◀</button>
+            <div class="pdfInfo muted"><span id="pdfPage">1</span> / <span id="pdfPages">1</span></div>
+            <button id="pdfNext" class="btn btn--ghost">▶</button>
+          </div>
+          <div class="pdfZoom">
+            <button id="pdfZoomOut" class="btn btn--ghost">−</button>
+            <span id="pdfZoom" class="muted">100%</span>
+            <button id="pdfZoomIn" class="btn btn--ghost">+</button>
+          </div>
+        </div>
+        <div class="pdfCanvasWrap">
+          <canvas id="pdfCanvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer muted">
+    <span>Tip: si abres por primera vez con internet, luego quedará en caché para offline.</span>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
